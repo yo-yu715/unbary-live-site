@@ -34,11 +34,16 @@
   a{ color:inherit; }
 
   /* ---- Hero ---- */
-  .hero{ text-align:center; padding:72px 24px 56px; position:relative; }
+  .hero{ text-align:center; padding:72px 24px 56px; position:relative;
+    background:linear-gradient(180deg, #EAF3DF 0%, #F4F8EC 72%, #FFFFFF 100%); }
   .hero > .wrap{ position:relative; z-index:1; }
   .portrait{ width:148px; height:170px; margin:0 auto 14px; display:flex; align-items:center; justify-content:center;
-    perspective:600px; }
-  .portrait .float{ filter:drop-shadow(0 14px 18px rgba(70,62,52,.14));
+    perspective:600px; position:relative; }
+  .portrait::before{ content:""; position:absolute; width:172px; height:150px; left:50%; top:52%;
+    transform:translate(-50%,-50%); border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(211,229,196,.95) 0%, rgba(235,244,224,.8) 48%, rgba(255,255,255,0) 74%);
+    filter:blur(1px); }
+  .portrait .float{ position:relative; z-index:1; filter:drop-shadow(0 16px 22px rgba(70,62,52,.18));
     animation:float 5s cubic-bezier(.45,0,.55,1) infinite;
     will-change:transform; backface-visibility:hidden; transform:translateZ(0); }
   .portrait img{ width:148px; height:auto; display:block; }
