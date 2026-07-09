@@ -35,15 +35,21 @@
 
   /* ---- Hero ---- */
   .hero{ text-align:center; padding:72px 24px 56px; position:relative;
-    background:linear-gradient(180deg, #EAF3DF 0%, #F4F8EC 72%, #FFFFFF 100%); }
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,.82) 62%, #FFFFFF 84%),
+      linear-gradient(120deg, #F7DDE4 0%, #FFE8BD 15%, #F2F2BD 30%, #DDF0C8 45%, #CDEFF0 60%, #D9E4FB 75%, #EFD9F7 90%, #F7DDE4 100%);
+    background-size:100% 100%, 320% 320%;
+    animation:hero-pastel 22s ease-in-out infinite;
+    overflow:hidden; }
+  .hero::before{ content:""; position:absolute; inset:-20%; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 28% 28%, rgba(255,224,165,.76) 0%, rgba(255,224,165,0) 32%),
+      radial-gradient(circle at 72% 18%, rgba(181,224,173,.72) 0%, rgba(181,224,173,0) 30%);
+    animation:hero-breath 10s ease-in-out infinite alternate; }
   .hero > .wrap{ position:relative; z-index:1; }
   .portrait{ width:148px; height:170px; margin:0 auto 14px; display:flex; align-items:center; justify-content:center;
     perspective:600px; position:relative; }
-  .portrait::before{ content:""; position:absolute; width:172px; height:150px; left:50%; top:52%;
-    transform:translate(-50%,-50%); border-radius:50%;
-    background:radial-gradient(ellipse at center, rgba(211,229,196,.95) 0%, rgba(235,244,224,.8) 48%, rgba(255,255,255,0) 74%);
-    filter:blur(1px); }
-  .portrait .float{ position:relative; z-index:1; filter:drop-shadow(0 16px 22px rgba(70,62,52,.18));
+  .portrait .float{ position:relative; z-index:1; filter:drop-shadow(0 6px 10px rgba(0,0,0,.16));
     animation:float 5s cubic-bezier(.45,0,.55,1) infinite;
     will-change:transform; backface-visibility:hidden; transform:translateZ(0); }
   .portrait img{ width:148px; height:auto; display:block; }
@@ -52,7 +58,20 @@
     50%  { transform:translate3d(0, 9px,0); }
     100% { transform:translate3d(0,-9px,0); }
   }
-  @media (prefers-reduced-motion: reduce){ .portrait .float{ animation:none; transform:none; } }
+  @keyframes hero-breath{
+    0%{ transform:translate3d(-2%, -1%, 0) scale(1); opacity:.55; }
+    100%{ transform:translate3d(2%, 1%, 0) scale(1.06); opacity:.85; }
+  }
+  @keyframes hero-pastel{
+    0%{ background-position:0 0, 0% 50%; }
+    50%{ background-position:0 0, 100% 50%; }
+    100%{ background-position:0 0, 0% 50%; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero{ animation:none; }
+    .hero::before{ animation:none; }
+    .portrait .float{ animation:none; transform:none; }
+  }
   .wordmark{ font-family:var(--pop); font-weight:800; font-size:36px; line-height:1.18; letter-spacing:.02em; color:var(--ink); }
   .romaji{ font-size:11.5px; letter-spacing:.28em; color:var(--ink-faint); margin-top:8px; text-transform:uppercase; }
   .subtitle{ font-size:15px; color:var(--ink-soft); margin-top:18px; max-width:30em; margin-left:auto; margin-right:auto; }
@@ -77,6 +96,16 @@
   p{ font-size:15px; color:var(--ink-soft); }
   p + p{ margin-top:14px; }
   .note{ font-size:13px; color:var(--ink-faint); margin-top:20px; padding-left:14px; border-left:2px solid var(--line); }
+
+  /* ---- Video ---- */
+  .video-card{ border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    background:var(--panel); box-shadow:0 14px 32px rgba(70,62,52,.08); }
+  .video-lead{ margin:0 0 22px; }
+  .video-embed{ position:relative; width:100%; aspect-ratio:16 / 9; background:#000; }
+  .video-embed iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+  .video-feedback{ margin-top:18px; text-align:center; font-size:14px; }
+  .video-feedback a{ color:var(--accent); text-decoration:none; font-weight:500; }
+  .video-feedback a:hover{ text-decoration:underline; text-underline-offset:3px; }
 
   /* ---- Flow ---- */
   .flow{ display:flex; flex-direction:column; align-items:center; margin-top:6px; }
@@ -136,13 +165,28 @@
     </div>
   </header>
 
+  <!-- Live -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Live</p>
+      <h2>ライブ配信中</h2>
+      <p class="video-lead">アンバリーLIVEは、24時間開いている“みんなの居場所”をつくる実験です。気が向いたときにのぞいて、コメントでアンバリーに話しかけてみてください。</p>
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/8rHXOVTK6ok?si=SoujJ0u_al0yCQtk&amp;controls=0" title="アンバリーLIVE ライブ配信" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+      <p class="video-feedback"><a href="https://forms.gle/qch4LZUuP6dAfMUc6" target="_blank" rel="noopener">アンバリーLIVEへのご意見・感想はこちら ↗</a></p>
+    </div>
+  </section>
+
   <!-- About -->
   <section>
     <div class="wrap">
       <p class="eyebrow">About</p>
       <h2>アンバリーLIVEとは</h2>
-      <p>アンバリーLIVE は、AIキャラクター「アンバリー」と視聴者がリアルタイムで会話できるライブ配信サービスです。</p>
-      <p>視聴者から投稿されたコメントに対して、アンバリーがリアルタイムに応答します。</p>
+      <p>アンバリーLIVE は、AIキャラクター「アンバリー」といつでも会話できる、24時間オープンなライブ配信です。</p>
+      <p>気が向いたときにふらっと立ち寄れて、コメントでアンバリーに話しかけられる、みんなの居場所をつくる実験です。</p>
     </div>
   </section>
 
@@ -173,6 +217,7 @@
       <h2>関連リンク</h2>
       <ul class="links">
         <li><a href="https://www.youtube.com/@Unbary" target="_blank" rel="noopener">YouTube Channel <span class="right">youtube.com/@Unbary ↗</span></a></li>
+        <li><a href="https://forms.gle/qch4LZUuP6dAfMUc6" target="_blank" rel="noopener">ご意見フォーム <span class="right">Google Forms ↗</span></a></li>
         <li><a href="https://unbarria.com" target="_blank" rel="noopener">Unbarria® <span class="right">unbarria.com ↗</span></a></li>
         <li><a href="privacy/">Privacy Policy <span class="right">プライバシーポリシー</span></a></li>
         <li><a href="terms/">Terms of Service <span class="right">利用規約</span></a></li>
